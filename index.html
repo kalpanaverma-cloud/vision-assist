@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI QR Payment System</title>
+
+  <!-- QR Scanner Library -->
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+    }
+
+    h2 {
+      margin-top: 20px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      width: 140px;
+      height: 140px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(10px);
+      position: relative;
+    }
+
+    .icon {
+      font-size: 35px;
+      margin-bottom: 8px;
+    }
+
+    .qr {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 16px;
+      color: #00ffcc;
+      background: rgba(0,0,0,0.3);
+      padding: 4px;
+      border-radius: 5px;
+    }
+
+    #reader {
+      width: 300px;
+      margin: 20px auto;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .panel {
+      margin-top: 20px;
+      background: rgba(255,255,255,0.1);
+      display: inline-block;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      background: #22c55e;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      background: gray;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>📷 AI QR Payment System</h2>
+
+  <!-- UI Cards -->
+  <div class="container">
+
+    <div class="card">
+      <i class="fa-solid fa-camera icon"></i>
+      <div>Camera</div>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-credit-card icon"></i>
+      <i class="fa-solid fa-qrcode qr"></i>
+      <div>Payment</div>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-eye icon"></i>
+      <div>Detection</div>
+    </div>
+
+  </div>
+
+  <!-- QR Scanner -->
+  <div id="reader"></div>
+
+  <!-- Result Panel -->
+  <div class="panel">
+    <p>Scanned Data: <span id="result">None</span></p>
+    <button id="payBtn" disabled>💳 Pay Now</button>
+  </div>
+
+  <script>
+    let paymentLink = "";
+
+    function onScanSuccess(decodedText) {
+      document.getElementById("result").innerText = decodedText;
+
+      paymentLink = decodedText;
+      document.getElementById("payBtn").disabled = false;
+    }
+
+    // Start camera scanner
+    let scanner = new Html5QrcodeScanner("reader", {
+      fps: 10,
+      qrbox: 250
+    });
+
+    scanner.render(onScanSuccess);
+
+    // Pay button action
+    document.getElementById("payBtn").addEventListener("click", function () {
+      if (paymentLink) {
+        window.location.href = paymentLink;
+      }
+    });
+  </script>
+
+</body>
+</html>

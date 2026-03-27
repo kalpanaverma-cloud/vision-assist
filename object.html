@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision Assist 2.0</title>
+
+<!-- TensorFlow & Coco-SSD -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.9.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.2/dist/coco-ssd.min.js"></script>
+<!-- Tesseract -->
+<script src="https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<link rel="stylesheet" href="object.css">
+</head>
+<body>
+
+<header class="header">
+  <h1>👁️ Vision Assist 2.0</h1>
+  <p>AI support for visually impaired people</p>
+</header>
+
+<nav class="navbar">
+  <button id="start-system">Start System</button>
+  <button id="stop-system">Stop System</button>
+  <button id="lang-en">English</button>
+  <button id="lang-hi">Hindi</button>
+</nav>
+
+<main>
+  <section class="cards">
+    <div class="card" id="card-camera">
+      <h2>📷 Camera</h2>
+      <button id="start-camera">Open Camera</button>
+    </div>
+    <div class="card" id="card-object">
+      <h2>🔍 Object Detection</h2>
+      <button id="detect-object">Detect Object</button>
+    </div>
+    <div class="card" id="card-text">
+      <h2>📝 Read Text</h2>
+      <button id="read-text">Read Text</button>
+    </div>
+    <div class="card" id="card-voice">
+      <h2>🎤 Voice Command</h2>
+      <button id="start-listening">Start Listening</button>
+    </div>
+    <div class="card" id="card-speak">
+      <h2>🔊 Speak Output</h2>
+      <button id="speak-output">Speak</button>
+    </div>
+    <div class="card" id="card-emergency">
+      <h2>🚨 Emergency</h2>
+      <button id="emergency-help">Activate</button>
+    </div>
+    <div class="card" id="card-payment">
+      <h2>💰 Payment</h2>
+      <button id="start-payment">Pay Now</button>
+    </div>
+  </section>
+
+  <section class="camera-output">
+    <div class="camera-box">
+      <video id="camera" autoplay playsinline></video>
+      <canvas id="canvas"></canvas>
+    </div>
+    <div class="output-box">
+      <h3>Output</h3>
+      <p id="output">Messages appear here</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Vision Assist 2.0 | Hackathon Project</p>
+</footer>
+
+<script src="script2.js"></script>
+</body>
+</html>

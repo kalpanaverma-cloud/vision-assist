@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision Assist</title>
+  <link rel="stylesheet" href="newstyle.css" />
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="logo-box">
+      <div class="logo-circle">👁️</div>
+      <div>
+        <h1>Vision Assist</h1>
+        <p>Smart support website for visually impaired people</p>
+      </div>
+    </div>
+    <nav class="top-nav">
+      <a href="#features">Features</a>
+      <a href="#camera-section">Camera</a>
+      <a href="#output-section">Output</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Accessible AI Assistance for Everyday Life</h2>
+      <p>
+        Use camera access, voice commands, text reading, object detection,
+        and emergency help in one simple website.
+      </p>
+      <div class="hero-buttons">
+        <button onclick="startCamera()">📷 Start Camera</button>
+        <button onclick="startListening()">🎤 Voice Command</button>
+      </div>
+    </div>
+
+    <div class="hero-image-box">
+      <img
+         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEQBnwiKaCBWAlrKhyxmN235dZj1XXE4rlkg&s" > 
+    </div>
+  </section>
+
+  <main>
+    <section class="welcome-card">
+      <h2>Welcome</h2>
+      <p>
+        This website is designed with large buttons, clear text, bright contrast,
+        and simple sections so users can use it more comfortably.
+      </p>
+    </section>
+
+    <!-- <section id="features" class="features-section"> -->
+      <h2 class="section-title">Main Features</h2>
+
+      <div class="feature-grid">
+        <div class="feature-card card-camera">
+          <div class="feature-icon">📷</div>
+          <h3>Start Camera</h3>
+          <!-- <p>Open the laptop camera to capture the live surroundings.</p> -->
+          <button onclick="startCamera()">Open Camera</button>
+        </div>
+
+        <div class="feature-card card-object">
+          <div class="feature-icon">🔍</div>
+          <h3>Object Detection</h3>
+          <!-- <p>Find nearby objects and show their names on screen.</p> -->
+          <button onclick="detectObject()">Detect Object</button>
+        </div>
+
+        <div class="feature-card card-text">
+          <div class="feature-icon">📝</div>
+          <h3>Read Text</h3>
+          <!-- <p>Capture image text from books, signs, and papers.</p> -->
+          <button onclick="readText()">Read Text</button>
+        </div>
+
+        <div class="feature-card card-voice">
+          <div class="feature-icon">🎤</div>
+          <h3>Voice Command</h3>
+          <!-- <p>Speak commands to control the website more easily.</p> -->
+          <button onclick="startListening()">Start Listening</button>
+        </div>
+
+        <div class="feature-card card-speak">
+          <div class="feature-icon">🔊</div>
+          <h3>Speak Output</h3>
+          <!-- <p>Read the output aloud using speech synthesis.</p> -->
+          <button onclick="speakOutput()">Speak Output</button>
+        </div>
+
+        <div class="feature-card card-emergency">
+          <div class="feature-icon">🚨</div>
+          <h3>Emergency Help</h3>
+          <!-- <p>Send a quick alert when urgent help is needed.</p> -->
+          <button onclick="emergencyHelp()">Emergency Help</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="camera-section" class="camera-output-wrap">
+      <div class="camera-card">
+        <h2>📺 Camera Screen</h2>
+        <!-- <p>Live camera feed will appear below.</p> -->
+        <video id="camera" width="500" height="350" autoplay playsinline></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+      </div>
+
+      <div id="output-section" class="output-card">
+        <h2>📢 Output</h2>
+        <p class="output-subtext">Detected text, object names, and voice results appear here.</p>
+        <div class="output-box">
+          <p id="output">Detected text, object name, or voice result will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tips-section">
+      <h2 class="section-title">Quick Help</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <span>✅</span>
+          <p>Use Chrome for camera and voice features.</p>
+        </div>
+        <div class="tip-card">
+          <span>🔐</span>
+          <p>Allow camera and microphone permissions in the browser.</p>
+        </div>
+        <div class="tip-card">
+          <span>💡</span>
+          <p>Use large zoom and high contrast for better visibility.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Vision Assist | Hackathon Project for Accessibility</p>
+  </footer>
+
+  <script src="https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

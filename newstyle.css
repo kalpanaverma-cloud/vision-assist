@@ -1,0 +1,261 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+ body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #f5f9ff, #eef8ff, #fff7ef);
+  color: #1d1d1d;
+  line-height: 1.6;
+  background-color: #2c3e50; /* A base color */
+  background-image: linear-gradient(to bottom right, #34495e, #2c3e50);
+} 
+ 
+
+.top-bar {
+  background: linear-gradient(90deg, #ccd19c, #2563eb, #0f766e);
+  
+  color: rgba(119, 85, 85, 0.189);
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.logo-box {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #123c7a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.logo-box h1 {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.logo-box p {
+  font-size: 1rem;
+}
+
+.top-nav {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.top-nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 10px 16px;
+  border-radius: 10px;
+}
+
+.hero {
+  width: 90%;
+  max-width: 1250px;
+  margin: 28px auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.hero-text {
+  background: linear-gradient(135deg, #ffffff, #f9fbff);
+  padding: 35px;
+  border-radius: 22px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.hero-text h2 {
+  font-size: 2.3rem;
+  color: black;
+  margin-bottom: 16px;
+}
+
+.hero-text p {
+  font-size: 1.15rem;
+  margin-bottom: 22px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero-image-box img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+main {
+  width: 90%;
+  max-width: 1250px;
+  margin: 0 auto 30px;
+}
+
+.welcome-card,
+.camera-card,
+.output-card,
+.tips-section {
+  background: rgb(185, 172, 182);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  margin-bottom: 26px;
+}
+
+.section-title {
+  font-size: 3rem;
+  color:yellowgreen ;
+  margin-bottom: 18px;
+}
+
+.features-section {
+  margin-bottom: 26px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.feature-card {
+  color: #1d1d1d;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.feature-icon {
+  font-size: 2.7rem;
+  margin-bottom: 14px;
+}
+
+.feature-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+
+.card-camera {
+  background: linear-gradient(135deg, #dbeafe, #eff6ff);
+}
+
+.card-object {
+  background: linear-gradient(135deg, #fef3c7, #fff7ed);
+}
+
+.card-text {
+  background: linear-gradient(135deg, #dcfce7, #f0fdf4);
+}
+
+.card-voice {
+  background: linear-gradient(135deg, #ede9fe, #f5f3ff);
+}
+
+.card-speak {
+  background: linear-gradient(135deg, #ffe4e6, #fff1f2);
+}
+
+.card-emergency {
+  background: linear-gradient(135deg, #c29cc8, #fff5f5);
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  background: #123c7a;
+  color: white;
+  min-height: 48px;
+}
+
+button:hover {
+  opacity: 0.92;
+}
+
+.camera-output-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.camera-card h2,
+.output-card h2 {
+  color: #123c7a;
+  margin-bottom: 10px;
+}
+
+#camera {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin-top: 15px;
+  border-radius: 16px;
+  background: #dbeafe;
+  border: 4px solid #93c5fd;
+}
+
+.output-subtext {
+  margin-bottom: 12px;
+}
+
+.output-box {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 22px;
+  min-height: 170px;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.tip-card {
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+  border-left: 6px solid #2563eb;
+  border-radius: 16px;}

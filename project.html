@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision Assist</title>
+  <link rel="stylesheet" href="newstyle.css" />
+  <style>
+    /* Minimal styling for merged elements */
+    body { font-family: Arial, sans-serif; margin:0; padding:0; }
+    .top-bar { display:flex; justify-content:space-between; align-items:center; padding:10px; background:#111; color:white; }
+    .logo-circle { font-size:24px; margin-right:10px; }
+    .hero { display:flex; justify-content:space-around; align-items:center; padding:20px; background:#f3f3f3; }
+    .hero-buttons button { margin:5px; padding:10px 15px; font-size:16px; cursor:pointer; }
+    video { border:2px solid #222; border-radius:8px; }
+    #output { padding:10px; background:#222; color:#fff; min-height:50px; border-radius:6px; }
+    #status-bar { display:flex; justify-content:space-between; align-items:center; margin:10px; padding:5px; background:#eee; border-radius:6px; }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="logo-box">
+      <div class="logo-circle">👁️</div>
+      <div>
+        <h1>Vision Assist</h1>
+        <p>Smart support website for visually impaired people</p>
+      </div>
+    </div>
+    <nav class="top-nav">
+      <a href="#features">Features</a>
+      <a href="#camera-section">Camera</a>
+      <a href="#output-section">Output</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Accessible AI Assistance for Everyday Life</h2>
+      <div class="hero-buttons">
+        <button onclick="startSystem()">🚀 Start System</button>
+        <button onclick="stopSystem()">🛑 Stop System</button>
+        <button onclick="setLang('en')">🇺🇸 English</button>
+        <button onclick="setLang('hi')">🇮🇳 Hindi</button>
+      </div>
+      <div id="status-bar">
+        <span id="status">Status: OFF</span>
+        <span id="arrow">⬜</span>
+      </div>
+    </div>
+    <div class="hero-image-box">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEQBnwiKaCBWAlrKhyxmN235dZj1XXE4rlkg&s" width="200">
+    </div>
+  </section>
+
+  <main>
+    <h2 class="section-title">Main Features</h2>
+    <div class="feature-grid">
+      <div class="feature-card card-camera">
+        <div class="feature-icon">📷</div>
+        <h3>Start Camera</h3>
+        <button onclick="startCamera()">Open Camera</button>
+      </div>
+      <div class="feature-card card-object">
+        <div class="feature-icon">🔍</div>
+        <h3>Object Detection</h3>
+        <button onclick="detectObject()">Detect Object</button>
+      </div>
+      <div class="feature-card card-text">
+        <div class="feature-icon">📝</div>
+        <h3>Read Text</h3>
+        <button onclick="readText()">Read Text</button>
+      </div>
+      <div class="feature-card card-voice">
+        <div class="feature-icon">🎤</div>
+        <h3>Voice Command</h3>
+        <button onclick="startListening()">Start Listening</button>
+      </div>
+      <div class="feature-card card-speak">
+        <div class="feature-icon">🔊</div>
+        <h3>Speak Output</h3>
+        <button onclick="speakOutput()">Speak Output</button>
+      </div>
+      <div class="feature-card card-emergency">
+        <div class="feature-icon">🚨</div>
+        <h3>Emergency Help</h3>
+        <button onclick="emergencyHelp()">Emergency Help</button>
+      </div>
+    </div>
+
+    <section id="camera-section" class="camera-output-wrap">
+      <div class="camera-card">
+        <h2>📺 Camera Screen</h2>
+        <video id="camera" width="500" height="350" autoplay playsinline></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+      </div>
+
+      <div id="output-section" class="output-card">
+        <h2>📢 Output</h2>
+        <p class="output-subtext">Detected text, object names, and voice results appear here.</p>
+        <div class="output-box">
+          <p id="output">Detected text, object name, or voice result will appear here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Vision Assist | Hackathon Project for Accessibility</p>
+  </footer>
+
+  <!-- <script src="https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script> -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.9.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.2/dist/coco-ssd.min.js"></script>
+<script src="https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script>
+  // ======== GLOBAL VARIABLES ========
+  const video = document.getElementById("camera");
+  const canvas = document.getElementById("canvas");
+  const output = document.getElementById("output");
+  const status = document.getElementById("status");
+  const arrow = document.getElementById("arrow");
+
+  let recognition, model, stream;
+  let running = false, isSpeaking = false;
+  let lastMessage = "";
+  let language = "en";
+
+  // ======== CAMERA ========
+  async function startCamera() {
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      video.srcObject = s;
+      stream = s;
+      output.textContent = "Camera started...";
+    } catch (err) {
+      output.textContent = "Error accessing camera: " + err.message;
+    }
+  }
+
+  // ======== VOICE COMMANDS ========
+  function startListening() {
+    if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+      output.textContent = "Speech Recognition not supported in your browser.";
+      return;
+    }
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SpeechRecognition();
+    recognition.lang = 'en-US';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognition.start();
+    output.textContent = "Listening...";
+
+    recognition.onresult = (event) => {
+      const command = event.results[0][0].transcript.toLowerCase();
+      output.textContent = `You said: "${command}"`;
+      if (command.includes("camera")) startCamera();
+      if (command.includes("object")) detectObject();
+      if (command.includes("text")) readText();
+      if (command.includes("speak")) speakOutput();
+    };
+    recognition.onerror = (event) => { output.textContent = "Voice error: " + event.error; };
+    recognition.onend = () => { output.textContent += " (Stopped listening)"; };
+  }
+
+  // ======== SPEAK OUTPUT ========
+  function speakOutput() {
+    const text = output.textContent;
+    if (!text) return;
+    const synth = window.speechSynthesis;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.rate = 1;
+    synth.speak(utter);
+  }
+
+  // ======== OBJECT DETECTION ========
+  async function loadModel() {
+    output.textContent = "Loading object detection model...";
+    model = await cocoSsd.load();
+    output.textContent = "Object detection model loaded!";
+  }
+  loadModel();
+
+  async function detectObject() {
+    if (!model) { output.textContent = "Model not loaded yet."; return; }
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext('2d').drawImage(video, 0, 0);
+    const predictions = await model.detect(canvas);
+    if (predictions.length === 0) {
+      output.textContent = "No objects detected.";
+    } else {
+      output.textContent = "Detected objects: " + predictions.map(p => p.class).join(", ");
+    }
+  }
+
+  // ======== TEXT READING ========
+  async function readText() {
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext('2d').drawImage(video, 0, 0);
+    output.textContent = "Reading text from camera...";
+    const { data: { text } } = await Tesseract.recognize(canvas, 'eng', { logger: m => console.log(m) });
+    output.textContent = "Detected text: " + text;
+  }
+
+  // ======== EMERGENCY HELP ========
+  function emergencyHelp() {
+    alert("Emergency help activated! Sending alert...");
+  }
+
+  // ======== SYSTEM START/STOP ========
+  async function startSystem() {
+    status.innerText = "Starting...";
+    if (!stream) await startCamera();
+    if (!model) await loadModel();
+    running = true;
+    status.innerText = "System ON";
+    speak("System started");
+    setInterval(detect, 1200);
+  }
+  async function startSystem() {
+  status.innerText = "Starting...";
+  if (!stream) await startCamera();
+  if (!model) {
+    output.textContent = "Loading object detection model...";
+    model = await cocoSsd.load();
+    output.textContent = "Object detection model loaded!";
+  }
+  async function detect() {
+  if (!running || !model) return; // <- ensures no error
+  
+}
+  running = true;
+  status.innerText = "System ON";
+  speak("System started");
+  setInterval(detect, 1200);
+}
+
+  function stopSystem() {
+    running = false;
+    if (stream) stream.getTracks().forEach(track => track.stop());
+    video.srcObject = null;
+    speechSynthesis.cancel();
+    status.innerText = "System OFF";
+    output.innerText = "Stopped";
+    arrow.innerText = "⬜";
+  }
+
+  function setLang(lang) {
+    language = lang;
+    speak(lang === "hi" ? "भाषा बदली गई" : "Language changed");
+  }
+
+  // ======== CONTINUOUS DETECTION ========
+  async function detect() {
+    if (!running || !model) return;
+    const ctx = canvas.getContext("2d");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const predictions = await model.detect(video);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    let message = language === "hi" ? "कोई वस्तु नहीं" : "No object detected";
+    let arrowSymbol = "⬜";
+
+    if (predictions.length > 0) {
+      let best = predictions.reduce((a,b)=> a.score>b.score?a:b);
+      if (best.score > 0.75) {
+        let [x,y,w,h] = best.bbox;
+        let obj = best.class;
+        ctx.strokeStyle = "#22c55e";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(x,y,w,h);
+        ctx.fillStyle = "#22c55e";
+        ctx.font = "18px Arial";
+        ctx.fillText(obj, x, y>20?y-5:20);
+
+        let centerX = x + w/2;
+        let area = w*h;
+        let position = "center";
+        if(centerX < canvas.width*0.3) position = "left";
+        else if(centerX > canvas.width*0.7) position = "right";
+        let distance = "far";
+        if(area > 40000) distance = "close";
+        else if(area > 15000) distance = "near";
+
+        if(language==="en"){
+          if(distance==="close"){ message=`${obj} very close. Stop immediately`; arrowSymbol="⛔"; }
+          else if(position==="left"){ message=`${obj} on left. Move right`; arrowSymbol="➡️"; }
+          else if(position==="right"){ message=`${obj} on right. Move left`; arrowSymbol="⬅️"; }
+          else { message=`${obj} ahead. Be careful`; arrowSymbol="⚠️"; }
+        } else {
+          if(distance==="close"){ message=`${obj} बहुत पास है। रुक जाएं`; arrowSymbol="⛔"; }
+          else if(position==="left"){ message=`${obj} बाईं ओर है। दाईं ओर जाएं`; arrowSymbol="➡️"; }
+          else if(position==="right"){ message=`${obj} दाईं ओर है। बाईं ओर जाएं`; arrowSymbol="⬅️"; }
+          else { message=`${obj} सामने है। सावधान रहें`; arrowSymbol="⚠️"; }
+        }
+      }
+    }
+
+    output.innerText = message;
+    arrow.innerText = arrowSymbol;
+
+    if(message!==lastMessage && !isSpeaking){ speak(message); lastMessage=message; }
+  }
+
+  function speak(text){
+    if(isSpeaking) return;
+    isSpeaking = true;
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.rate = 0.95;
+    speech.pitch = 1;
+    speech.lang = language==="hi"?"hi-IN":"en-US";
+    speech.onend = ()=>{ isSpeaking=false; };
+    speechSynthesis.speak(speech);
+  }
+  </script>
+
+</body>
+</html>
